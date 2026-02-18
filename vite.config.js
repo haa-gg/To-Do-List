@@ -5,4 +5,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/To-Do-List/',
+  build: {
+    target: 'chrome58', // Targeting older browsers for Raspberry Pi compatibility
+    cssTarget: 'chrome58'
+  }
 })
