@@ -9,7 +9,7 @@ function App() {
   const { data: cards, loading, error } = useGoogleSheets(30000);
   const [skin, setSkin] = useState(SKINS[0]);
 
-  // Handle skin toggle (randomly every 8 hours - using a shorter time for demo/testability if needed, but original was 288*10000ms)
+  // Handle skin toggle
   useEffect(() => {
     const skinToggle = () => {
       const randomSkin = SKINS[Math.floor(Math.random() * SKINS.length)];
@@ -19,11 +19,6 @@ function App() {
     // Trigger initially
     skinToggle();
 
-    // original logic was 288*10000 ms = 2,880,000 ms = 48 minutes? 
-    // Wait: 288 * 10,000 = 2,880,000 ms. 2,880,000 / 1000 = 2,880 seconds. 2,880 / 60 = 48 minutes.
-    // The comment said 8 hours. 8 hours = 8 * 60 * 60 * 1000 = 28,800,000 ms.
-    // The original code had setInterval(skinToggle, 288*10000); which is 48 mins.
-    // I'll stick to the original code's timing.
     const interval = setInterval(skinToggle, 288 * 10000);
     return () => clearInterval(interval);
   }, []);
